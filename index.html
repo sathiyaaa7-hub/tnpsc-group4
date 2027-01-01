@@ -49,6 +49,8 @@ h2.section{font-size:15px;margin:22px 0 8px;color:var(--ink2);text-transform:non
 .card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);
   border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;font:inherit;color:inherit}
 .card.accent{border-color:#fcd34d;background:#fffbeb}
+.card.resume{border-color:#93c5fd;background:#eff6ff;flex-wrap:wrap}
+.card.resume .btn{padding:10px 12px;font-size:14px}
 .card-main{display:flex;flex-direction:column;flex:1}
 .card-main strong{font-size:15px}
 .go{font-size:26px;color:var(--ink2)}
@@ -177,6 +179,8 @@ h2.section{font-size:15px;margin:22px 0 8px;color:var(--ink2);text-transform:non
     </div>
 
     <div class="stats" id="homeStats"></div>
+
+    <div id="resumeBox"></div>
 
     <button class="card accent" id="repeatCard">
       <div class="card-main">
@@ -311,6 +315,54 @@ async function loadBank() {
 const isPartA = q => q.part === 'general-tamil';
 const isPartB = q => q.part !== 'general-tamil';
 
+
+/* ---------- saved attempt (survives refresh) ---------- */
+const SAVE_KEY = 'tnpsc_attempt_v1';
+let saveTimer = null;
+
+function saveAttempt() {
+  if (state.finished || !state.qs.length) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify({
+        title: state.title, mode: state.mode,
+        ids: state.qs.map(q => q.id),
+        answers: state.answers, marks: [...state.marks], idx: state.idx,
+        remaining: Math.max(0, state.durationMs - (Date.now() - state.startAt)),
+        durationMs: state.durationMs, savedAt: Date.now(),
+      }));
+    } catch (e) { /* storage full or blocked */ }
+  }, 250);
+}
+function clearAttempt() { clearTimeout(saveTimer); try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
+function savedAttempt() { try { const s = localStorage.getItem(SAVE_KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+
+async function resumeAttempt() {
+  const s = savedAttempt();
+  if (!s) return;
+  const bank = await loadBank();
+  const byId = new Map(bank.map(q => [q.id, q]));
+  const qs = (s.ids || []).map(id => byId.get(id)).filter(Boolean);
+  if (!qs.length) { clearAttempt(); renderHome(); return; }
+  state.mode = s.mode || 'full';
+  state.title = s.title || 'Resumed test';
+  state.qs = qs;
+  state.answers = s.answers || {};
+  state.marks = new Set(s.marks || []);
+  state.visited = new Set();
+  state.idx = Math.min(s.idx || 0, qs.length - 1);
+  state.finished = false;
+  state.durationMs = Math.max(60000, s.remaining || s.durationMs || FULL_MINUTES * 60000);
+  state.startAt = Date.now();
+  $('#testTitle').textContent = state.title;
+  $('#testMeta').textContent = `${qs.length} questions · ${Math.round(state.durationMs / 60000)} minutes left · ${qs.length * MARKS_PER_Q} marks`;
+  $('#timerChip').hidden = false;
+  startTimer();
+  show('test');
+  renderQ();
+}
+
 /* ---------- views ---------- */
 function show(id) {
   ['home', 'test', 'result'].forEach(v => { $('#view-' + v).hidden = (v !== id); });
@@ -329,6 +381,26 @@ async function renderHome() {
   }
 
   $('#repeatCard').querySelector('strong').textContent = `Repeated questions (${meta.repeats})`;
+
+  const rb = $('#resumeBox');
+  rb.innerHTML = '';
+  const saved = savedAttempt();
+  if (saved) {
+    const answered = Object.keys(saved.answers || {}).length;
+    const left = Math.max(0, Math.round((saved.remaining || 0) / 60000));
+    const card = el('div', 'card resume');
+    const main = el('div', 'card-main');
+    main.appendChild(el('strong', null, 'Resume test'));
+    main.appendChild(el('span', 'muted small', `${saved.title || 'Test'} · ${answered} answered · ${left} min left`));
+    card.appendChild(main);
+    const go = el('button', 'btn primary', 'Resume');
+    go.onclick = () => resumeAttempt();
+    card.appendChild(go);
+    const drop = el('button', 'btn ghost', 'Discard');
+    drop.onclick = () => { if (confirm('Discard the saved attempt?')) { clearAttempt(); renderHome(); } };
+    card.appendChild(drop);
+    rb.appendChild(card);
+  }
 
   // mode selector
   const seg = $('#modeSeg');
@@ -450,6 +522,7 @@ function renderQ() {
   $('#prevBtn').disabled = state.idx === 0;
   $('#nextBtn').textContent = state.idx === state.qs.length - 1 ? 'Last' : 'Next ›';
   $('#markBtn').textContent = state.marks.has(q.id) ? '✓ Marked' : 'Mark';
+  saveAttempt();
 }
 
 function step(d) {
@@ -460,6 +533,7 @@ function step(d) {
 function finish(auto) {
   if (state.finished) return;
   state.finished = true;
+  clearAttempt();
   clearInterval(state.timerId);
   $('#timerChip').hidden = true;
   const used = Math.min(state.durationMs, Date.now() - state.startAt);
@@ -563,9 +637,17 @@ function openPalette() {
 $('#backBtn').onclick = () => {
   if (!$('#view-test').hidden) {
     if (state.finished || confirm('Leave this test? Your answers will not be saved.')) {
-      clearInterval(state.timerId); $('#timerChip').hidden = true; renderHome();
+      clearInterval(state.timerId); $('#timerChip').hidden = true; if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+}
+
+renderHome();
     }
-  } else renderHome();
+  } else if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+}
+
+renderHome();
 };
 $('#nextBtn').onclick = () => step(1);
 $('#prevBtn').onclick = () => step(-1);
@@ -585,7 +667,15 @@ $('#reviewFilters').onclick = (e) => {
   [...$('#reviewFilters').children].forEach(x => x.classList.toggle('on', x === b));
   renderReview();
 };
-$('#homeBtn').onclick = () => renderHome();
+$('#homeBtn').onclick = () => if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+}
+
+renderHome();
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+}
 
 renderHome();
 
