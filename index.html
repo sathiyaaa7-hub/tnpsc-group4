@@ -4,157 +4,191 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b2545">
-<title>TNPSC Group 4 Practice</title>
+<title>TNPSC Group 4 — Practice exam</title>
 <style>
 :root{
-  --ink:#14213d; --ink2:#475569; --line:#e2e8f0; --bg:#f8fafc; --card:#fff;
-  --navy:#0b2545; --amber:#d97706; --green:#047857; --red:#b91c1c; --blue:#1d4ed8;
+  --ink:#0f172a; --ink2:#5b6779; --line:#dde3ec; --bg:#f5f7fa; --card:#ffffff;
+  --navy:#0b2545; --navy2:#14345f; --amber:#b45309; --green:#0f6b47; --red:#a61b1b; --blue:#1d4ed8;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none !important}
 html,body{margin:0;padding:0}
 body{
   font-family:"Noto Sans Tamil","Latha","Nirmala UI",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  background:var(--bg); color:var(--ink); font-size:16px; line-height:1.55;
-  padding-bottom:calc(24px + env(safe-area-inset-bottom));
+  background:var(--bg); color:var(--ink); font-size:15.5px; line-height:1.55;
+  padding-bottom:calc(18px + env(safe-area-inset-bottom));
 }
+
+/* ---------- top bar ---------- */
 .topbar{
   position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:10px;
-  background:var(--navy); color:#fff; padding:12px 14px; padding-top:calc(12px + env(safe-area-inset-top));
-  box-shadow:0 1px 6px rgba(11,37,69,.25);
+  height:54px; background:var(--navy); color:#fff; padding:0 14px;
+  padding-top:env(safe-area-inset-top); box-sizing:content-box;
+  border-bottom:1px solid rgba(255,255,255,.08);
 }
-.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;flex:1}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--amber);display:inline-block}
-.iconbtn{background:rgba(255,255,255,.12);border:0;color:#fff;font-size:22px;line-height:1;
-  width:34px;height:34px;border-radius:9px;display:grid;place-items:center}
-.chip{background:rgba(255,255,255,.14);border-radius:999px;padding:5px 12px;font-variant-numeric:tabular-nums;
-  font-size:14px;font-weight:600}
-.chip.warn{background:#b45309}
-.chip.crit{background:#b91c1c}
+.bar-title{flex:1; font-size:15px; font-weight:600; letter-spacing:.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.iconbtn{background:rgba(255,255,255,.1); border:0; color:#fff; font-size:22px; line-height:1;
+  width:32px; height:32px; border-radius:8px; display:grid; place-items:center; flex:none}
+.chip{background:rgba(255,255,255,.14); border-radius:8px; padding:5px 10px; font-size:13.5px;
+  font-weight:600; font-variant-numeric:tabular-nums; letter-spacing:.02em}
+.chip.warn{background:#8a5a00}
+.chip.crit{background:#8f1d1d}
 
-main{padding:14px; max-width:720px; margin:0 auto}
-.view{animation:fade .18s ease}
-@keyframes fade{from{opacity:.4}to{opacity:1}}
-h1{font-size:23px;line-height:1.3;margin:6px 0 4px}
-h2.section{font-size:15px;margin:22px 0 8px;color:var(--ink2);text-transform:none;letter-spacing:.01em}
+main{padding:16px 14px 24px; max-width:620px; margin:0 auto}
+.view{animation:fade .16s ease}
+@keyframes fade{from{opacity:.5}to{opacity:1}}
+
+.kicker{font-size:10.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#8592a6; margin:0 0 6px}
+h1.panel-title{font-size:20px; line-height:1.25; margin:0; font-weight:700; letter-spacing:-.01em}
+h2.section{font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--ink2); margin:26px 0 10px}
 .muted{color:var(--ink2)}
-.small{font-size:13px}
-.hero{padding:6px 2px 2px}
+.small{font-size:12.5px}
 
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 6px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center}
-.stat b{display:block;font-size:20px;color:var(--navy)}
-.stat span{font-size:12px;color:var(--ink2)}
+/* ---------- home ---------- */
+.panel{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 16px 16px;
+  box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.panel-meta{font-size:13px; color:var(--ink2); margin:6px 0 16px}
+.field{display:flex; align-items:center; justify-content:space-between; gap:12px;
+  border-top:1px solid var(--line); padding-top:14px}
+.field label{font-size:13px; font-weight:600; color:var(--ink2)}
+.field select{
+  font:inherit; font-size:15px; font-weight:600; color:var(--ink); background:#fff;
+  border:1px solid var(--line); border-radius:9px; padding:9px 12px; min-width:132px;
+  appearance:none; background-image:linear-gradient(45deg,transparent 50%,#64748b 50%),linear-gradient(135deg,#64748b 50%,transparent 50%);
+  background-position:calc(100% - 17px) 51%,calc(100% - 12px) 51%; background-size:5px 5px,5px 5px;
+  background-repeat:no-repeat; padding-right:34px;
+}
+.field-note{font-size:12.5px; color:var(--ink2); margin:10px 0 16px; min-height:18px}
 
-.card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);
-  border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;font:inherit;color:inherit}
-.card.accent{border-color:#fcd34d;background:#fffbeb}
-.card.resume{border-color:#93c5fd;background:#eff6ff;flex-wrap:wrap}
-.card.resume .btn{padding:10px 12px;font-size:14px}
-.card-main{display:flex;flex-direction:column;flex:1}
-.card-main strong{font-size:15px}
-.go{font-size:26px;color:var(--ink2)}
+.mini-list{display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line);
+  border-radius:14px; overflow:hidden}
+.mini{display:flex; align-items:center; gap:12px; width:100%; text-align:left; font:inherit; color:inherit;
+  background:var(--card); border:0; border-bottom:1px solid var(--line); padding:13px 15px}
+.mini:last-child{border-bottom:0}
+.mini:active{background:#eef2f7}
+.mini-main{display:flex; flex-direction:column; flex:1; min-width:0}
+.mini-t{font-size:15px; font-weight:600; line-height:1.35}
+.mini-m{font-size:12.5px; color:var(--ink2); margin-top:1px}
+.chev{color:#94a3b8; font-size:20px; line-height:1; flex:none}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+.pill{background:var(--card); border:1px solid var(--line); border-radius:999px; padding:7px 12px;
+  font:inherit; font-size:13px; color:var(--ink)}
+.pill.on{background:var(--navy); color:#fff; border-color:var(--navy)}
+.pill b{font-weight:700; color:var(--ink2)}
+.foot{margin:24px 2px 0; font-size:12px; color:#8592a6; line-height:1.6}
 
-.list{display:flex;flex-direction:column;gap:9px}
-.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);
-  border-radius:14px;padding:12px 14px;font:inherit;color:inherit;text-align:left;width:100%}
-.row .yr{background:var(--navy);color:#fff;font-weight:700;border-radius:9px;padding:8px 10px;font-size:15px;min-width:56px;text-align:center}
-.row .rmain{flex:1;display:flex;flex-direction:column}
-.row .rmain span{font-size:12.5px;color:var(--ink2)}
-.row .rgo{color:var(--amber);font-weight:700;font-size:14px}
-.row:active{transform:scale(.995)}
+/* resume */
+.card.resume{display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:#fff;
+  border:1px solid #c7d7f0; border-radius:14px; padding:14px; margin-bottom:16px}
+.card.resume .card-main{display:flex; flex-direction:column; flex:1; min-width:150px}
+.card.resume strong{font-size:15px}
+.card.resume .btn{padding:9px 14px; font-size:13.5px; flex:none}
 
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font:inherit;
-  font-size:13.5px;color:var(--ink)}
-.pill.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.pill b{font-weight:700}
-
-.foot{margin:26px 2px 6px;line-height:1.6}
-
-/* test */
-.testhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
-.progress{height:6px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-bottom:14px}
-#progressBar{display:block;height:100%;width:0;background:var(--amber);transition:width .2s}
-.qcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
-.qmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);margin-bottom:8px}
-.tag{background:#e0e7ff;color:#3730a3;border-radius:6px;padding:2px 7px}
-.badge{background:var(--amber);color:#1f2937;border-radius:6px;padding:2px 7px;font-weight:700}
-.qtext{font-size:16.5px;line-height:1.6;margin:4px 0 12px;white-space:pre-line}
-.options{display:flex;flex-direction:column;gap:9px}
-.opt{display:flex;gap:11px;align-items:flex-start;background:#f8fafc;border:1.5px solid var(--line);
-  border-radius:12px;padding:12px;font:inherit;color:inherit;text-align:left;width:100%;font-size:15px;line-height:1.5}
-.opt .k{font-weight:700;color:var(--ink2);min-width:16px}
-.opt.sel{border-color:var(--blue);background:#eff6ff}
-.opt.sel .k{color:var(--blue)}
-.opt.correct{border-color:var(--green);background:#ecfdf5}
-.opt.wrong{border-color:var(--red);background:#fef2f2}
-.opt:active{transform:scale(.995)}
-
-.testnav{display:flex;gap:8px;margin:14px 0 10px}
-.btn{font:inherit;font-size:14.5px;border-radius:12px;padding:12px 10px;border:1px solid var(--line);white-space:nowrap;
-  background:var(--card);color:var(--ink);font-weight:600}
-.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy);flex:1}
+/* ---------- buttons ---------- */
+.btn{font:inherit; font-size:14.5px; border-radius:11px; padding:12px 14px; border:1px solid var(--line);
+  background:var(--card); color:var(--ink); font-weight:600; white-space:nowrap}
+.btn.primary{background:var(--navy); color:#fff; border-color:var(--navy); flex:1}
+.btn.primary:active{background:var(--navy2)}
 .btn.ghost{flex:1}
-.btn.danger{background:#fff1f2;color:var(--red);border-color:#fecdd3}
 .btn.wide{width:100%}
-.btn:disabled{opacity:.45}
+.btn.xl{width:100%; height:52px; font-size:16px; border-radius:12px; margin-top:2px}
+.btn.submit{background:#fff; color:var(--red); border-color:#e7b6b6; flex:1}
+.btn:disabled{opacity:.42}
 
-/* result */
-.scorecard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
-.scorecard .big{font-size:44px;font-weight:800;color:var(--navy);line-height:1.1}
-.barmini{height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:12px}
-#scoreBar{display:block;height:100%;width:0;background:var(--green)}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.partcards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.partcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
-.pc-h{font-size:12px;color:var(--ink2);line-height:1.35}
-.pc-s{font-size:22px;font-weight:800;color:var(--navy);margin:4px 0 2px}
-.pc-t{font-size:12px;font-weight:700;color:var(--ink2)}
+/* ---------- test ---------- */
+.qsub{display:flex; align-items:center; gap:10px; margin:0 2px 10px; font-size:12.5px; color:var(--ink2)}
+#qSection{flex:1; min-width:0; font-weight:600; color:var(--navy); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+#qCount{flex:none; white-space:nowrap}
+.qcard{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px}
+.qtext{font-size:16.5px; line-height:1.65; margin:0 0 14px; white-space:pre-line}
+.options{display:flex; flex-direction:column; gap:9px}
+.opt{display:flex; gap:11px; align-items:flex-start; background:#fff; border:1px solid var(--line);
+  border-radius:10px; padding:12px 13px; font:inherit; color:inherit; text-align:left; width:100%;
+  font-size:15px; line-height:1.55}
+.opt .k{flex:none; width:22px; height:22px; border-radius:50%; border:1.5px solid #c2ccda;
+  display:grid; place-items:center; font-size:11.5px; font-weight:700; color:#64748b; margin-top:1px}
+.opt.sel{border-color:var(--navy); background:#f2f6fb}
+.opt.sel .k{background:var(--navy); border-color:var(--navy); color:#fff}
+.opt.correct{border-color:#9fd3bd; background:#f0faf5}
+.opt.wrong{border-color:#e7b6b6; background:#fdf3f3}
+.rep{margin:14px 0 0; font-size:12px; color:var(--amber); font-weight:600}
+
+#view-test{display:flex; flex-direction:column; min-height:calc(100dvh - 120px)}
+.testnav{display:flex; gap:8px; margin:14px 0 0}
+.bottombar{position:sticky; bottom:0; display:flex; gap:10px; margin-top:auto; padding-top:12px;
+  background:linear-gradient(to bottom,rgba(245,247,250,0),var(--bg) 30%);
+  padding:10px 0 calc(6px + env(safe-area-inset-bottom))}
+.bottombar .btn{height:46px}
+
+/* ---------- result ---------- */
+.scorecard{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 16px; text-align:center}
+.scorecard .big{font-size:40px; font-weight:800; color:var(--navy); line-height:1.1; letter-spacing:-.01em}
+.barmini{height:7px; background:#e6ebf2; border-radius:999px; overflow:hidden; margin-top:14px}
+#scoreBar{display:block; height:100%; width:0; background:var(--green); transition:width .3s}
+.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px}
+.stat{background:var(--card); border:1px solid var(--line); border-radius:11px; padding:11px 8px; text-align:center}
+.stat b{display:block; font-size:19px; color:var(--navy)}
+.stat span{font-size:12px; color:var(--ink2)}
+.partcards{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
+.partcard{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px}
+.pc-h{font-size:11.5px; color:var(--ink2); line-height:1.35}
+.pc-s{font-size:21px; font-weight:800; color:var(--navy); margin:4px 0 2px}
+.pc-t{font-size:11.5px; font-weight:700; color:var(--ink2)}
 .pc-t.pass{color:var(--green)} .pc-t.fail{color:var(--red)}
 .grid3 .stat b.green{color:var(--green)} .grid3 .stat b.red{color:var(--red)}
 
-.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
-.revq{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;padding:12px;margin-bottom:9px}
+.filters{display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; margin-bottom:10px}
+.revq{background:var(--card); border:1px solid var(--line); border-left:3px solid var(--line);
+  border-radius:11px; padding:12px; margin-bottom:9px}
 .revq.wrong{border-left-color:var(--red)} .revq.skip{border-left-color:#94a3b8} .revq.right{border-left-color:var(--green)}
-.revq .rq{font-size:15px;margin:4px 0 8px;white-space:pre-line}
-.revopt{font-size:14px;padding:4px 0;color:var(--ink2)}
-.revopt.c{color:var(--green);font-weight:700}
-.revopt.w{color:var(--red);text-decoration:line-through}
-.expl{background:#fef3c7;border-radius:8px;padding:8px 10px;font-size:13.5px;margin-top:8px;color:#7c2d12}
+.qmeta{display:flex; align-items:center; gap:7px; flex-wrap:wrap; font-size:12px; color:var(--ink2); margin-bottom:6px}
+.tag{background:#eef2f8; color:#3a4a63; border-radius:5px; padding:2px 7px}
+.badge{background:#fdf1dc; color:#8a5300; border-radius:5px; padding:2px 7px; font-weight:700}
+.revq .rq{font-size:15px; margin:4px 0 8px; white-space:pre-line}
+.revopt{font-size:14px; padding:3px 0; color:var(--ink2)}
+.revopt.c{color:var(--green); font-weight:700}
+.revopt.w{color:var(--red); text-decoration:line-through}
+.expl{background:#fdf6e7; border-radius:8px; padding:8px 10px; font-size:13px; margin-top:8px; color:#7a4a12}
 
-/* palette sheet */
-.sheet{position:fixed;inset:0;background:rgba(11,37,69,.45);z-index:40;display:flex;align-items:flex-end}
-.sheet-inner{background:#fff;width:100%;max-height:80vh;border-radius:18px 18px 0 0;padding:14px;
-  padding-bottom:calc(14px + env(safe-area-inset-bottom));overflow:auto}
-.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.sheet-head .iconbtn{background:#f1f5f9;color:var(--ink)}
-.legend{display:flex;gap:14px;font-size:12.5px;color:var(--ink2);margin-bottom:10px}
-.sw{width:12px;height:12px;border-radius:4px;background:#e2e8f0;display:inline-block;margin-right:4px;vertical-align:-2px}
-.sw.answered{background:var(--green)} .sw.marked{background:var(--amber)}
+/* ---------- palette ---------- */
+.sheet{position:fixed; inset:0; background:rgba(11,37,69,.45); z-index:40; display:flex; align-items:flex-end}
+.sheet-inner{background:#fff; width:100%; max-height:80vh; border-radius:16px 16px 0 0; padding:14px;
+  padding-bottom:calc(14px + env(safe-area-inset-bottom)); overflow:auto}
+.sheet-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px}
+.sheet-head strong{font-size:15px}
+.sheet-head .iconbtn{background:#f1f5f9; color:var(--ink)}
+.legend{display:flex; gap:14px; font-size:12px; color:var(--ink2); margin-bottom:10px}
+.sw{width:11px; height:11px; border-radius:3px; background:#e2e8f0; display:inline-block; margin-right:4px; vertical-align:-1px}
+.sw.answered{background:var(--green)} .sw.marked{background:#d9a300}
 .sw.seen{background:#cbd5e1}
-.palette-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:7px}
-.pcell{aspect-ratio:1;border:1px solid var(--line);border-radius:9px;background:#fff;font:inherit;
-  font-size:13px;font-weight:600;color:var(--ink);display:grid;place-items:center}
-.pcell.a{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+.palette-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(42px,1fr)); gap:7px}
+.pcell{aspect-ratio:1; border:1px solid var(--line); border-radius:8px; background:#fff; font:inherit;
+  font-size:12.5px; font-weight:600; color:var(--ink); display:grid; place-items:center}
+.pcell.a{background:#eaf7f1; border-color:#a9d9c3; color:#0f6b47}
 .pcell.v{background:#f1f5f9}
-.pcell.m{background:#fffbeb;border-color:#fcd34d;color:#92400e}
+.pcell.m{background:#fdf6e3; border-color:#e3c988; color:#8a5300}
 .pcell.cur{outline:2px solid var(--navy)}
 
 @media (prefers-color-scheme: dark){
-  :root{--ink:#e2e8f0;--ink2:#94a3b8;--line:#1e293b;--bg:#0b1220;--card:#111c2e;--navy:#0b2545}
+  :root{--ink:#e6ecf5; --ink2:#94a3b8; --line:#1e2a3d; --bg:#0b1220; --card:#111c2e; --navy:#16325c}
   body{background:var(--bg)}
   .opt{background:#0f1a2b}
-  .opt.sel{background:#12203a}
+  .opt.sel{background:#16263f}
+  .field select{background-color:#0f1a2b; color:var(--ink)}
+  .mini:active{background:#16233a}
   .sheet-inner{background:#0f1a2b}
-  .pcell{background:#0f1a2b;color:#e2e8f0}
-  .pcell.a{background:#062e24;color:#6ee7b7}
+  .pcell{background:#0f1a2b; color:var(--ink)}
+  .pcell.a{background:#0c2f24; color:#6ee7b7}
   .pcell.v{background:#16233a}
-  .pc-s{color:#e2e8f0}
-  .pcell.m{background:#3a2a06;color:#fcd34d}
-  .card.accent{background:#2a2109;border-color:#78350f}
-  .expl{background:#2a2109;color:#fcd34d}
-  .tag{background:#1e1b4b;color:#c7d2fe}
+  .pcell.m{background:#33260a; color:#fcd34d}
+  .pc-s{color:var(--ink)}
+  .stat b{color:var(--ink)}
+  .expl{background:#33260a; color:#fcd34d}
+  .tag{background:#1a2537; color:#c7d2fe}
+  .badge{background:#33260a; color:#fcd34d}
+  .bottombar{background:linear-gradient(to bottom,rgba(11,18,32,0),var(--bg) 30%)}
+  .btn.submit{background:#0f1a2b}
 }
 
 </style>
@@ -162,10 +196,7 @@ h2.section{font-size:15px;margin:22px 0 8px;color:var(--ink2);text-transform:non
 <body>
 <header class="topbar">
   <button id="backBtn" class="iconbtn" aria-label="Back" hidden>‹</button>
-  <div class="brand">
-    <span class="dot"></span>
-    <span>Group 4 Practice</span>
-  </div>
+  <span id="barTitle" class="bar-title">TNPSC Group 4</span>
   <span id="timerChip" class="chip" hidden>00:00:00</span>
 </header>
 
@@ -173,56 +204,59 @@ h2.section{font-size:15px;margin:22px 0 8px;color:var(--ink2);text-transform:non
 
   <!-- HOME -->
   <section id="view-home" class="view">
-    <div class="hero">
-      <h1>TNPSC Group 4<br>Previous year papers</h1>
-      <p class="muted" id="heroCount">Loading…</p>
-    </div>
-
-    <div class="stats" id="homeStats"></div>
-
     <div id="resumeBox"></div>
 
-    <button class="card accent" id="repeatCard">
-      <div class="card-main">
-        <strong>Repeated questions</strong>
-        <span class="muted small">Asked in more than one year</span>
+    <section class="panel">
+      <p class="kicker">TNPSC Group 4 · CCSE-IV</p>
+      <h1 class="panel-title">Full exam</h1>
+      <p class="panel-meta">200 questions · 3 hours · 300 marks</p>
+      <div class="field">
+        <label for="paperYear">Paper</label>
+        <select id="paperYear"></select>
       </div>
-      <span class="go">›</span>
-    </button>
+      <p class="field-note" id="paperNote"></p>
+      <button id="startFullBtn" class="btn primary xl">Start full exam</button>
+    </section>
 
-    <h2 class="section">Exam mode</h2>
-    <div class="chips" id="modeSeg"></div>
-    <p class="small muted" id="modeNote" style="margin:8px 2px 0"></p>
+    <h2 class="section">Other practice</h2>
+    <div class="mini-list">
+      <button class="mini" id="startPartA">
+        <span class="mini-main"><span class="mini-t">Part A · General Tamil</span><span class="mini-m" id="partANote"></span></span>
+        <span class="chev">›</span>
+      </button>
+      <button class="mini" id="startPartB">
+        <span class="mini-main"><span class="mini-t">Part B · General Studies + Aptitude</span><span class="mini-m" id="partBNote"></span></span>
+        <span class="chev">›</span>
+      </button>
+      <button class="mini" id="startShort">
+        <span class="mini-main"><span class="mini-t">Quick set</span><span class="mini-m">25 questions · 25 minutes</span></span>
+        <span class="chev">›</span>
+      </button>
+      <button class="mini" id="repeatCard">
+        <span class="mini-main"><span class="mini-t">Repeated questions</span><span class="mini-m" id="repeatNote"></span></span>
+        <span class="chev">›</span>
+      </button>
+      <button class="mini" id="topicToggle">
+        <span class="mini-main"><span class="mini-t">Topic practice</span><span class="mini-m" id="topicNote"></span></span>
+        <span class="chev" id="topicChev">›</span>
+      </button>
+    </div>
+    <div id="topicList" class="chips" hidden></div>
 
-    <h2 class="section">Start a paper</h2>
-    <div id="paperList" class="list"></div>
-
-    <h2 class="section">Practise by topic</h2>
-    <div id="topicList" class="chips"></div>
-
-    <p class="foot muted small">
-      Real exam pattern: 200 questions · 300 marks · 3 hours · no negative marking.
-      Part A (General Tamil) 100 questions / 150 marks; Part B (General Studies 75 + Aptitude 25) 150 marks.
-      Questions are from the papers TNPSC published; answers are from TNPSC's official final answer key.
-      Questions and options stay in Tamil, as printed in the paper.
-    </p>
+    <p class="foot">Group 4 papers 2012–2025 · answers from TNPSC's final answer key · questions in Tamil.</p>
   </section>
 
   <!-- TEST -->
   <section id="view-test" class="view" hidden>
-    <div class="testhead">
-      <div>
-        <strong id="testTitle">—</strong>
-        <div class="muted small" id="testMeta"></div>
-      </div>
-      <button id="paletteBtn" class="btn ghost">Question list</button>
+    <div class="qsub">
+      <span id="qSection">Part A</span>
+      <span id="qCount" class="muted"></span>
     </div>
-    <div class="progress"><div id="progressBar"></div></div>
 
     <article class="qcard">
-      <div class="qmeta"><span id="qNum">Q1</span><span id="qTag" class="tag"></span><span id="qRep" class="badge" hidden></span></div>
       <p id="qText" class="qtext"></p>
       <div id="qOptions" class="options"></div>
+      <p id="qRep" class="rep" hidden></p>
     </article>
 
     <nav class="testnav">
@@ -230,7 +264,11 @@ h2.section{font-size:15px;margin:22px 0 8px;color:var(--ink2);text-transform:non
       <button id="markBtn" class="btn ghost">Mark</button>
       <button id="nextBtn" class="btn primary">Next ›</button>
     </nav>
-    <button id="submitBtn" class="btn danger wide">Submit paper</button>
+
+    <div class="bottombar">
+      <button id="paletteBtn" class="btn ghost">Question palette</button>
+      <button id="submitBtn" class="btn submit">Submit paper</button>
+    </div>
   </section>
 
   <!-- RESULT -->
@@ -320,21 +358,29 @@ const isPartB = q => q.part !== 'general-tamil';
 const SAVE_KEY = 'tnpsc_attempt_v1';
 let saveTimer = null;
 
+function writeAttempt() {
+  if (state.finished || !state.qs.length) return;
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify({
+      title: state.title, mode: state.mode,
+      ids: state.qs.map(q => q.id),
+      answers: state.answers, marks: [...state.marks], idx: state.idx,
+      remaining: Math.max(0, state.durationMs - (Date.now() - state.startAt)),
+      durationMs: state.durationMs, savedAt: Date.now(),
+    }));
+  } catch (e) { /* storage full or blocked */ }
+}
+
 function saveAttempt() {
   if (state.finished || !state.qs.length) return;
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => {
-    try {
-      localStorage.setItem(SAVE_KEY, JSON.stringify({
-        title: state.title, mode: state.mode,
-        ids: state.qs.map(q => q.id),
-        answers: state.answers, marks: [...state.marks], idx: state.idx,
-        remaining: Math.max(0, state.durationMs - (Date.now() - state.startAt)),
-        durationMs: state.durationMs, savedAt: Date.now(),
-      }));
-    } catch (e) { /* storage full or blocked */ }
-  }, 250);
+  saveTimer = setTimeout(writeAttempt, 250);
 }
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') { clearTimeout(saveTimer); writeAttempt(); }
+});
+window.addEventListener('pagehide', () => { clearTimeout(saveTimer); writeAttempt(); });
 function clearAttempt() { clearTimeout(saveTimer); try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
 function savedAttempt() { try { const s = localStorage.getItem(SAVE_KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
 
@@ -355,8 +401,6 @@ async function resumeAttempt() {
   state.finished = false;
   state.durationMs = Math.max(60000, s.remaining || s.durationMs || FULL_MINUTES * 60000);
   state.startAt = Date.now();
-  $('#testTitle').textContent = state.title;
-  $('#testMeta').textContent = `${qs.length} questions · ${Math.round(state.durationMs / 60000)} minutes left · ${qs.length * MARKS_PER_Q} marks`;
   $('#timerChip').hidden = false;
   startTimer();
   show('test');
@@ -367,20 +411,34 @@ async function resumeAttempt() {
 function show(id) {
   ['home', 'test', 'result'].forEach(v => { $('#view-' + v).hidden = (v !== id); });
   $('#backBtn').hidden = (id === 'home');
+  if (id === 'home') { $('#barTitle').textContent = 'TNPSC Group 4'; $('#timerChip').hidden = true; }
+  if (id === 'result') { $('#barTitle').textContent = 'Result'; $('#timerChip').hidden = true; }
   window.scrollTo(0, 0);
+}
+
+function currentPaper(meta) {
+  const y = Number($('#paperYear').value);
+  return meta.papers.find(p => p.year === y) || meta.papers[meta.papers.length - 1];
 }
 
 async function renderHome() {
   const meta = await loadMeta();
-  $('#heroCount').textContent = `${meta.papers.length} papers · ${meta.total} questions · official answers`;
 
-  const stats = $('#homeStats');
-  stats.innerHTML = '';
-  for (const [n, l] of [[meta.papers.length, 'Papers'], [meta.total, 'Questions'], [meta.repeats, 'Repeats']]) {
-    const d = el('div', 'stat'); d.appendChild(el('b', null, n)); d.appendChild(el('span', null, l)); stats.appendChild(d);
+  const sel = $('#paperYear');
+  if (!sel.options.length) {
+    for (const p of meta.papers) {
+      const o = el('option', null, String(p.year));
+      o.value = String(p.year);
+      sel.appendChild(o);
+    }
+    sel.value = String(meta.papers[meta.papers.length - 1].year);
   }
-
-  $('#repeatCard').querySelector('strong').textContent = `Repeated questions (${meta.repeats})`;
+  const p = currentPaper(meta);
+  $('#paperNote').textContent = `${p.count} questions · Part A ${p.partA} · Part B ${p.partB} · ${Math.round(p.count * MARKS_PER_Q)} marks`;
+  $('#partANote').textContent = `${p.partA} questions · 90 minutes`;
+  $('#partBNote').textContent = `${p.partB} questions · 90 minutes`;
+  $('#repeatNote').textContent = `${meta.repeats} asked in more than one year`;
+  $('#topicNote').textContent = `${meta.topics.length} topics`;
 
   const rb = $('#resumeBox');
   rb.innerHTML = '';
@@ -402,40 +460,14 @@ async function renderHome() {
     rb.appendChild(card);
   }
 
-  // mode selector
-  const seg = $('#modeSeg');
-  seg.innerHTML = '';
-  for (const [k, label] of [['full', 'Full paper'], ['A', 'Part A'], ['B', 'Part B'], ['short', '25 questions']]) {
-    const b = el('button', 'pill' + (state.mode === k ? ' on' : ''), label);
-    b.onclick = () => { state.mode = k; renderHome(); };
-    seg.appendChild(b);
-  }
-  const note = { full: '200 questions · 3 hours · 300 marks',
-                 A: 'Part A · General Tamil 100 questions · 150 marks',
-                 B: 'Part B · General Studies + Aptitude 100 questions · 150 marks',
-                 short: '25 questions · 25 minutes · quick practice' }[state.mode];
-  $('#modeNote').textContent = note;
-
-  const list = $('#paperList'); list.innerHTML = '';
-  for (const p of meta.papers) {
-    const b = el('button', 'row');
-    b.appendChild(el('span', 'yr', p.year));
-    const m = el('div', 'rmain');
-    m.appendChild(el('strong', null, p.label));
-    const size = state.mode === 'full' ? p.count : (state.mode === 'short' ? Math.min(25, p.count) : 100);
-    m.appendChild(el('span', null, `${size} questions · ${p.partA} in Part A · ${p.partB} in Part B`));
-    b.appendChild(m);
-    b.appendChild(el('span', 'rgo', 'Start ›'));
-    b.onclick = () => startPaper(p);
-    list.appendChild(b);
-  }
-
-  const tl = $('#topicList'); tl.innerHTML = '';
-  for (const t of meta.topics.slice(0, 12)) {
-    const b = el('button', 'pill');
-    b.innerHTML = `${t.label} <b>${t.count}</b>`;
-    b.onclick = () => startTopic(t);
-    tl.appendChild(b);
+  const tl = $('#topicList');
+  if (!tl.children.length) {
+    for (const t of meta.topics) {
+      const b = el('button', 'pill');
+      b.innerHTML = `${t.label} <b>${t.count}</b>`;
+      b.onclick = () => startTopic(t);
+      tl.appendChild(b);
+    }
   }
   show('home');
 }
@@ -473,8 +505,6 @@ function begin(title, qs, durationMs) {
   state.title = title; state.qs = qs;
   state.idx = 0; state.answers = {}; state.marks = new Set(); state.visited = new Set([qs[0].id]);
   state.finished = false; state.startAt = Date.now(); state.durationMs = durationMs;
-  $('#testTitle').textContent = title;
-  $('#testMeta').textContent = `${qs.length} questions · ${Math.round(durationMs / 60000)} minutes · ${qs.length * MARKS_PER_Q} marks`;
   $('#timerChip').hidden = false;
   startTimer();
   show('test');
@@ -502,10 +532,12 @@ function renderQ() {
   const q = state.qs[state.idx];
   if (!q) return;
   state.visited.add(q.id);
-  $('#qNum').textContent = `Q${q.num}`;
-  $('#qTag').textContent = [isPartA(q) ? 'Part A' : 'Part B', q.topic_ta || q.subject_ta].filter(Boolean).join(' · ');
+  const done = Object.keys(state.answers).length;
+  $('#barTitle').textContent = `Question ${state.idx + 1} of ${state.qs.length}`;
+  $('#qSection').textContent = [isPartA(q) ? 'Part A · General Tamil' : 'Part B · General Studies + Aptitude', q.topic_ta].filter(Boolean).join(' · ');
+  $('#qCount').textContent = `${done} answered`;
   const rep = $('#qRep');
-  if (q.repeat_years && q.repeat_years.length) { rep.hidden = false; rep.textContent = `Also asked: ${q.repeat_years.join(', ')}`; }
+  if (q.repeat_years && q.repeat_years.length) { rep.hidden = false; rep.textContent = `Also asked in ${q.repeat_years.join(', ')}`; }
   else rep.hidden = true;
   $('#qText').textContent = q.text;
 
@@ -517,8 +549,6 @@ function renderQ() {
     b.onclick = () => { state.answers[q.id] = i; renderQ(); };
     box.appendChild(b);
   });
-  const done = Object.keys(state.answers).length;
-  $('#progressBar').style.width = `${(done / state.qs.length) * 100}%`;
   $('#prevBtn').disabled = state.idx === 0;
   $('#nextBtn').textContent = state.idx === state.qs.length - 1 ? 'Last' : 'Next ›';
   $('#markBtn').textContent = state.marks.has(q.id) ? '✓ Marked' : 'Mark';
@@ -636,18 +666,14 @@ function openPalette() {
 /* ---------- wiring ---------- */
 $('#backBtn').onclick = () => {
   if (!$('#view-test').hidden) {
-    if (state.finished || confirm('Leave this test? Your answers will not be saved.')) {
-      clearInterval(state.timerId); $('#timerChip').hidden = true; if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
-}
-
-renderHome();
+    if (state.finished || confirm('Leave this test? Your answers are saved, so you can resume from the home screen.')) {
+      clearInterval(state.timerId);
+      $('#timerChip').hidden = true;
+      renderHome();
     }
-  } else if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
-}
-
-renderHome();
+  } else {
+    renderHome();
+  }
 };
 $('#nextBtn').onclick = () => step(1);
 $('#prevBtn').onclick = () => step(-1);
@@ -661,6 +687,12 @@ $('#paletteBtn').onclick = openPalette;
 $('#paletteClose').onclick = () => { $('#palette').hidden = true; };
 $('#palette').onclick = (e) => { if (e.target.id === 'palette') $('#palette').hidden = true; };
 $('#repeatCard').onclick = startRepeat;
+$('#paperYear').onchange = () => renderHome();
+$('#startFullBtn').onclick = async () => { const meta = await loadMeta(); state.mode = 'full'; startPaper(currentPaper(meta)); };
+$('#startPartA').onclick = async () => { const meta = await loadMeta(); state.mode = 'A'; startPaper(currentPaper(meta)); };
+$('#startPartB').onclick = async () => { const meta = await loadMeta(); state.mode = 'B'; startPaper(currentPaper(meta)); };
+$('#startShort').onclick = async () => { const meta = await loadMeta(); state.mode = 'short'; startPaper(currentPaper(meta)); };
+$('#topicToggle').onclick = () => { const t = $('#topicList'); t.hidden = !t.hidden; $('#topicChev').textContent = t.hidden ? '›' : '⌄'; };
 $('#reviewFilters').onclick = (e) => {
   const b = e.target.closest('button'); if (!b) return;
   state.filter = b.dataset.f;
