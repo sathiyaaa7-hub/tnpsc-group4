@@ -122,34 +122,52 @@ h2.section{font-size:12px; font-weight:700; letter-spacing:.08em; text-transform
 .bottombar .btn{height:50px; font-size:15px}
 
 /* ---------- result ---------- */
-.scorecard{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 16px; text-align:center}
-.scorecard .big{font-size:42px; font-weight:800; color:var(--navy); line-height:1.1; letter-spacing:-.01em}
-.barmini{height:7px; background:#e6ebf2; border-radius:999px; overflow:hidden; margin-top:14px}
-#scoreBar{display:block; height:100%; width:0; background:var(--green); transition:width .3s}
-.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px}
-.stat{background:var(--card); border:1px solid var(--line); border-radius:11px; padding:11px 8px; text-align:center}
-.stat b{display:block; font-size:20px; color:var(--navy)}
-.stat span{font-size:12px; color:var(--ink2)}
-.partcards{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
-.partcard{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px}
-.pc-h{font-size:12.5px; color:var(--ink2); line-height:1.35}
-.pc-s{font-size:23px; font-weight:800; color:var(--navy); margin:4px 0 2px}
-.pc-t{font-size:12.5px; font-weight:700; color:var(--ink2)}
-.pc-t.pass{color:var(--green)} .pc-t.fail{color:var(--red)}
-.grid3 .stat b.green{color:var(--green)} .grid3 .stat b.red{color:var(--red)}
+.summary{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px}
+.sum-main{display:flex; align-items:baseline; gap:8px}
+.sum-score{font-size:38px; font-weight:800; color:var(--navy); line-height:1.05; letter-spacing:-.01em}
+.sum-max{font-size:14px; color:var(--ink2); font-weight:600}
+.sum-line{margin:8px 0 0; font-size:13.5px; color:var(--ink2); line-height:1.5}
+.sum-parts{margin-top:14px; border-top:1px solid var(--line); padding-top:12px; display:flex; flex-direction:column; gap:10px}
+.sum-part{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
+.sp-l{flex:1 1 100%; font-size:13px; color:var(--ink2)}
+.sp-v{font-size:17px; font-weight:700; color:var(--navy)}
+.sp-t{font-size:12.5px; font-weight:700; font-style:normal; padding:2px 8px; border-radius:999px}
+.sp-t.pass{background:#e9f6ef; color:var(--green)}
+.sp-t.fail{background:#fdeceb; color:var(--red)}
 
-.filters{display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; margin-bottom:10px}
-.revq{background:var(--card); border:1px solid var(--line); border-left:3px solid var(--line);
-  border-radius:11px; padding:12px; margin-bottom:9px}
-.revq.wrong{border-left-color:var(--red)} .revq.skip{border-left-color:#94a3b8} .revq.right{border-left-color:var(--green)}
-.qmeta{display:flex; align-items:center; gap:7px; flex-wrap:wrap; font-size:12.5px; color:var(--ink2); margin-bottom:8px}
-.tag{background:#eef2f8; color:#3a4a63; border-radius:5px; padding:2px 7px}
-.badge{background:#fdf1dc; color:#8a5300; border-radius:5px; padding:2px 7px; font-weight:700}
-.revq .rq{font-size:16.5px; line-height:1.6; margin:6px 0 10px; white-space:pre-line}
-.revopt{font-size:15.5px; line-height:1.6; padding:4px 0; color:var(--ink2)}
-.revopt.c{color:var(--green); font-weight:700}
-.revopt.w{color:var(--red); text-decoration:line-through}
-.expl{background:#fdf6e7; border-radius:9px; padding:10px 12px; font-size:15px; line-height:1.55; margin-top:10px; color:#6f420f}
+.filters{display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; margin-bottom:14px}
+.filters .pill{font-size:13.5px; padding:8px 14px}
+
+.revq{background:var(--card); border:1px solid var(--line); border-radius:13px; padding:14px; margin-bottom:14px}
+.rev-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px}
+.rev-n{font-size:13px; font-weight:700; color:var(--navy); background:#eef2f8; border-radius:6px; padding:2px 8px}
+.rev-sec{flex:1; min-width:0; font-size:12.5px; color:var(--ink2)}
+.rev-status{font-size:11.5px; font-weight:700; padding:3px 9px; border-radius:999px; letter-spacing:.02em}
+.rev-status.right{background:#e9f6ef; color:var(--green)}
+.rev-status.wrong{background:#fdeceb; color:var(--red)}
+.rev-status.skip{background:#eef1f5; color:#55647a}
+.revq .rq{font-size:17px; line-height:1.6; margin:0 0 12px; white-space:pre-line}
+.revopts{display:flex; flex-direction:column; gap:8px}
+.revopt{display:flex; align-items:flex-start; gap:11px; border:1px solid var(--line); border-radius:10px;
+  padding:11px 13px; font-size:16px; line-height:1.55; background:#fff}
+.rev-k{flex:none; width:24px; height:24px; border-radius:50%; border:1.5px solid #b6c2d2; display:grid;
+  place-items:center; font-size:12px; font-weight:700; color:#55647a}
+.rev-t{flex:1; min-width:0}
+.rev-tag{flex:none; font-size:10.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+  padding:3px 7px; border-radius:5px; white-space:nowrap}
+.rev-tag.pick{background:#fdeceb; color:var(--red)}
+.rev-tag.ok{background:#e9f6ef; color:var(--green)}
+.revopt.is-correct{border-color:#9fd3bd; background:#f2faf6}
+.revopt.is-correct .rev-k{background:var(--green); border-color:var(--green); color:#fff}
+.revopt.is-correct .rev-t{color:#0b4d34; font-weight:600}
+.revopt.is-wrong{border-color:#e7b6b6; background:#fdf4f4}
+.revopt.is-wrong .rev-k{background:var(--red); border-color:var(--red); color:#fff}
+.revopt.is-wrong .rev-t{color:#7f1d1d; text-decoration:line-through}
+.rev-answer{margin-top:12px; background:#f2f7fd; border:1px solid #d3e2f5; border-radius:10px;
+  padding:11px 13px; display:flex; flex-direction:column; gap:3px}
+.ra-l{font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#3f5d86}
+.ra-v{font-size:16px; line-height:1.5; font-weight:600; color:#12365f}
+.expl{background:#fdf6e7; border-radius:9px; padding:11px 13px; font-size:15px; line-height:1.55; margin-top:10px; color:#6f420f}
 
 /* ---------- palette ---------- */
 .sheet{position:fixed; inset:0; background:rgba(11,37,69,.45); z-index:40; display:flex; align-items:flex-end}
@@ -185,6 +203,11 @@ h2.section{font-size:12px; font-weight:700; letter-spacing:.08em; text-transform
   .pc-s{color:var(--ink)}
   .stat b{color:var(--ink)}
   .expl{background:#33260a; color:#fcd34d}
+  .revopt{background:#0f1a2b}
+  .revopt.is-correct{background:#0b2a20; border-color:#1f6b4d}
+  .revopt.is-wrong{background:#2a1414; border-color:#7f2a2a}
+  .rev-answer{background:#101f33; border-color:#1e3a5f}
+  .rev-n{background:#16233a; color:#c7d2fe}
   .tag{background:#1a2537; color:#c7d2fe}
   .badge{background:#33260a; color:#fcd34d}
   .bottombar{background:linear-gradient(to bottom,rgba(11,18,32,0),var(--bg) 30%)}
@@ -273,16 +296,7 @@ h2.section{font-size:12px; font-weight:700; letter-spacing:.08em; text-transform
 
   <!-- RESULT -->
   <section id="view-result" class="view" hidden>
-    <div class="scorecard">
-      <div class="big" id="scoreBig">0</div>
-      <div class="muted" id="scoreSub"></div>
-      <div class="barmini"><span id="scoreBar"></span></div>
-      <div class="small muted" id="timeTaken" style="margin-top:10px"></div>
-    </div>
-
-    <div id="partCards" class="partcards"></div>
-
-    <div class="grid3" id="resultGrid"></div>
+    <div class="summary" id="summaryBox"></div>
 
     <h2 class="section">Answer review</h2>
     <div class="filters" id="reviewFilters">
@@ -292,7 +306,7 @@ h2.section{font-size:12px; font-weight:700; letter-spacing:.08em; text-transform
       <button data-f="right" class="pill">Correct</button>
     </div>
     <div id="reviewList"></div>
-    <button id="homeBtn" class="btn wide" style="margin-top:14px">Back to home</button>
+    <button id="homeBtn" class="btn wide" style="margin-top:16px">Back to home</button>
   </section>
 
   <!-- PALETTE -->
@@ -595,35 +609,31 @@ function renderResult() {
   const total = state.qs.length;
   const maxMarks = total * MARKS_PER_Q;
   const scored = r.right * MARKS_PER_Q;
-  $('#scoreBig').textContent = `${scored.toFixed(1)} / ${maxMarks}`;
-  $('#scoreSub').textContent = `marks · ${r.right} correct` + (r.auto ? ' · time up' : '');
-  setTimeout(() => { $('#scoreBar').style.width = `${(scored / maxMarks) * 100}%`; }, 60);
 
-  // part cards
-  const pc = $('#partCards'); pc.innerHTML = '';
+  const box = $('#summaryBox'); box.innerHTML = '';
+  const main = el('div', 'sum-main');
+  main.appendChild(el('span', 'sum-score', scored.toFixed(1)));
+  main.appendChild(el('span', 'sum-max', `/ ${maxMarks} marks`));
+  box.appendChild(main);
+  box.appendChild(el('p', 'sum-line',
+    `${r.right} correct · ${r.wrong} wrong · ${r.skip} unanswered · ${fmtDur(r.used)} taken` + (r.auto ? ' · time up' : '')));
+
+  const parts = el('div', 'sum-parts');
   for (const [k, label] of [['A', 'Part A · General Tamil'], ['B', 'Part B · General Studies + Aptitude']]) {
     const b = r[k];
     if (!b.total) continue;
     const max = b.total * MARKS_PER_Q, got = b.right * MARKS_PER_Q;
-    const card = el('div', 'partcard');
-    card.appendChild(el('div', 'pc-h', label));
-    card.appendChild(el('div', 'pc-s', `${got.toFixed(1)} / ${max}`));
+    const row = el('div', 'sum-part');
+    row.appendChild(el('span', 'sp-l', label));
+    row.appendChild(el('b', 'sp-v', `${got.toFixed(1)} / ${max}`));
     if (k === 'A') {
       const pass = got >= max * PART_A_PASS;
-      const t = el('div', 'pc-t ' + (pass ? 'pass' : 'fail'), pass ? `PASS (40% = ${(max * PART_A_PASS).toFixed(0)})` : `FAIL (needs 40% = ${(max * PART_A_PASS).toFixed(0)})`);
-      card.appendChild(t);
-    } else {
-      card.appendChild(el('div', 'pc-t', `${b.right} / ${b.total} correct`));
+      row.appendChild(el('i', 'sp-t ' + (pass ? 'pass' : 'fail'),
+        pass ? 'Pass' : `Fail · needs ${(max * PART_A_PASS).toFixed(0)}`));
     }
-    pc.appendChild(card);
+    parts.appendChild(row);
   }
-
-  const g = $('#resultGrid'); g.innerHTML = '';
-  for (const [n, l, cls] of [[r.right, 'Correct', 'green'], [r.wrong, 'Wrong', 'red'], [r.skip, 'Unanswered', '']]) {
-    const d = el('div', 'stat');
-    d.appendChild(el('b', cls, n)); d.appendChild(el('span', null, l)); g.appendChild(d);
-  }
-  $('#timeTaken').textContent = `Time taken: ${fmtDur(r.used)} · limit ${Math.round(state.durationMs / 60000)} min`;
+  box.appendChild(parts);
 
   renderReview();
 }
@@ -634,20 +644,41 @@ function renderReview() {
     const a = state.answers[q.id];
     const status = a == null ? 'skip' : (q.correct != null && a === q.correct ? 'right' : 'wrong');
     if (state.filter !== 'all' && state.filter !== status) continue;
+
     const card = el('div', 'revq ' + status);
-    const head = el('div', 'qmeta');
-    head.appendChild(el('span', null, `Q${q.num}`));
-    head.appendChild(el('span', 'tag', isPartA(q) ? 'Part A' : 'Part B'));
-    if (q.topic_ta) head.appendChild(el('span', 'tag', q.topic_ta));
-    if (q.repeat_years && q.repeat_years.length) head.appendChild(el('span', 'badge', q.repeat_years.join(', ')));
+
+    const head = el('div', 'rev-head');
+    head.appendChild(el('span', 'rev-n', `Q${q.num}`));
+    head.appendChild(el('span', 'rev-sec', isPartA(q) ? 'Part A · General Tamil' : 'Part B · General Studies + Aptitude'));
+    head.appendChild(el('span', 'rev-status ' + status,
+      status === 'right' ? 'Correct' : status === 'wrong' ? 'Wrong' : 'Unanswered'));
     card.appendChild(head);
+
     card.appendChild(el('p', 'rq', q.text));
+
+    const opts = el('div', 'revopts');
     q.options.forEach((o, i) => {
-      const cls = 'revopt' + (i === q.correct ? ' c' : (i === a ? ' w' : ''));
-      card.appendChild(el('div', cls, `(${LET[i]}) ${o}`));
+      let cls = 'revopt';
+      if (q.correct != null && i === q.correct) cls += ' is-correct';
+      else if (i === a) cls += ' is-wrong';
+      const row = el('div', cls);
+      row.appendChild(el('span', 'rev-k', LET[i]));
+      row.appendChild(el('span', 'rev-t', o));
+      if (i === a) row.appendChild(el('span', 'rev-tag pick', 'your answer'));
+      if (q.correct != null && i === q.correct) row.appendChild(el('span', 'rev-tag ok', 'correct'));
+      opts.appendChild(row);
     });
-    if (q.correct == null) card.appendChild(el('div', 'expl', 'TNPSC did not publish a single answer for this question (several options were accepted).'));
-    else if (q.expl) card.appendChild(el('div', 'expl', q.expl));
+    card.appendChild(opts);
+
+    if (q.correct == null) {
+      card.appendChild(el('div', 'rev-answer', 'No single official answer: TNPSC accepted more than one option for this question.'));
+    } else {
+      const ans = el('div', 'rev-answer');
+      ans.appendChild(el('span', 'ra-l', 'Correct answer'));
+      ans.appendChild(el('span', 'ra-v', `(${LET[q.correct]}) ${q.options[q.correct]}`));
+      card.appendChild(ans);
+    }
+    if (q.expl) card.appendChild(el('div', 'expl', q.expl));
     wrap.appendChild(card);
   }
   if (!wrap.children.length) wrap.appendChild(el('p', 'muted small', 'No questions in this filter.'));
