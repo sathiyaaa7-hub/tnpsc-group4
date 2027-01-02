@@ -1,4 +1,4 @@
-const CACHE = 'tnpsc-g4-v5';
+const CACHE = 'tnpsc-g4-v6';
 const ASSETS = ['./', './index.html', './sw.js'];
 
 self.addEventListener('install', e => {

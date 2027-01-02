@@ -345,7 +345,7 @@ const state = {
   mode: 'full',          // home mode: full | A | B | short
   title: '', qs: [], idx: 0, answers: {}, marks: new Set(), visited: new Set(),
   startAt: 0, durationMs: 0, timerId: null, finished: false, filter: 'all',
-  lastResult: null,
+  lastResult: null, badAttempt: false,
 };
 
 /* ---------- data ---------- */
@@ -398,13 +398,64 @@ window.addEventListener('pagehide', () => { clearTimeout(saveTimer); writeAttemp
 function clearAttempt() { clearTimeout(saveTimer); try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
 function savedAttempt() { try { const s = localStorage.getItem(SAVE_KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
 
+/* ---------- saved result (survives reload, tab discard, phone killing the tab) ---------- */
+const RESULT_KEY = 'tnpsc_result_v1';
+
+function saveResult() {
+  if (!state.lastResult) return;
+  const r = state.lastResult;
+  try {
+    localStorage.setItem(RESULT_KEY, JSON.stringify({
+      title: state.title, mode: state.mode, finishedAt: Date.now(), dismissed: false,
+      used: r.used, auto: r.auto, right: r.right, wrong: r.wrong, skip: r.skip, A: r.A, B: r.B,
+      ids: state.qs.map(q => q.id), answers: state.answers,
+    }));
+  } catch (e) { /* storage full or blocked */ }
+}
+function savedResult() { try { const s = localStorage.getItem(RESULT_KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+function clearResult() { try { localStorage.removeItem(RESULT_KEY); } catch (e) {} }
+function dismissResult() {
+  const s = savedResult();
+  if (!s) return;
+  s.dismissed = true;
+  try { localStorage.setItem(RESULT_KEY, JSON.stringify(s)); } catch (e) {}
+}
+
+/* Rebuild a finished paper from storage and show its result + review.
+   Returns false (after clearing) when the questions no longer exist. */
+async function openResult(s) {
+  const bank = await loadBank();
+  const byId = new Map(bank.map(q => [q.id, q]));
+  const qs = (s.ids || []).map(id => byId.get(id)).filter(Boolean);
+  if (!qs.length) { clearResult(); return false; }
+  state.title = s.title || 'Result';
+  state.mode = s.mode || 'full';
+  state.qs = qs;
+  state.answers = s.answers || {};
+  state.marks = new Set();
+  state.visited = new Set();
+  state.finished = true;
+  state.filter = 'all';
+  clearInterval(state.timerId);
+  $('#timerChip').hidden = true;
+  state.lastResult = { right: s.right, wrong: s.wrong, skip: s.skip, auto: s.auto, used: s.used, A: s.A, B: s.B };
+  try { renderResult(); } catch (e) { console.error(e); }
+  show('result');
+  return true;
+}
+
 async function resumeAttempt() {
   const s = savedAttempt();
   if (!s) return;
   const bank = await loadBank();
   const byId = new Map(bank.map(q => [q.id, q]));
   const qs = (s.ids || []).map(id => byId.get(id)).filter(Boolean);
-  if (!qs.length) { clearAttempt(); renderHome(); return; }
+  if (!qs.length) {
+    /* Do not delete anything silently: say what happened and leave the attempt in place. */
+    state.badAttempt = true;
+    renderHome();
+    return;
+  }
   state.mode = s.mode || 'full';
   state.title = s.title || 'Resumed test';
   state.qs = qs;
@@ -457,7 +508,17 @@ async function renderHome() {
   const rb = $('#resumeBox');
   rb.innerHTML = '';
   const saved = savedAttempt();
-  if (saved) {
+  if (saved && state.badAttempt) {
+    const card = el('div', 'card resume');
+    const main = el('div', 'card-main');
+    main.appendChild(el('strong', null, 'Saved test could not be restored'));
+    main.appendChild(el('span', 'muted small', 'Its questions are no longer in the question bank, so the test cannot be reopened. Nothing was deleted.'));
+    card.appendChild(main);
+    const drop = el('button', 'btn ghost', 'Discard saved test');
+    drop.onclick = () => { clearAttempt(); state.badAttempt = false; renderHome(); };
+    card.appendChild(drop);
+    rb.appendChild(card);
+  } else if (saved) {
     const answered = Object.keys(saved.answers || {}).length;
     const left = Math.max(0, Math.round((saved.remaining || 0) / 60000));
     const card = el('div', 'card resume');
@@ -471,6 +532,21 @@ async function renderHome() {
     const drop = el('button', 'btn ghost', 'Discard');
     drop.onclick = () => { if (confirm('Discard the saved attempt?')) { clearAttempt(); renderHome(); } };
     card.appendChild(drop);
+    rb.appendChild(card);
+  }
+
+  const res = savedResult();
+  if (res) {
+    const total = (res.ids || []).length;
+    const card = el('div', 'card resume');
+    const main = el('div', 'card-main');
+    main.appendChild(el('strong', null, 'Last result'));
+    main.appendChild(el('span', 'muted small',
+      `${res.title || 'Test'} · ${((res.right || 0) * MARKS_PER_Q).toFixed(1)} / ${(total * MARKS_PER_Q).toFixed(0)} marks · ${res.right} correct · ${res.wrong} wrong · ${res.skip} unanswered`));
+    card.appendChild(main);
+    const go = el('button', 'btn primary', 'View result');
+    go.onclick = () => openResult(res);
+    card.appendChild(go);
     rb.appendChild(card);
   }
 
@@ -580,7 +656,6 @@ function step(d) {
 function finish(auto) {
   if (state.finished) return;
   state.finished = true;
-  clearAttempt();
   clearInterval(state.timerId);
   $('#timerChip').hidden = true;
   const used = Math.min(state.durationMs, Date.now() - state.startAt);
@@ -594,8 +669,19 @@ function finish(auto) {
     else r.wrong++;
   }
   state.lastResult = r;
-  renderResult();
+  saveResult();                       // persist before anything can throw
+  try { renderResult(); } catch (e) { console.error(e); resultError(); }
+  clearAttempt();                     // safe now: the result is stored
   show('result');
+}
+
+function resultError() {
+  try {
+    const box = $('#summaryBox');
+    if (!box) return;
+    box.innerHTML = '';
+    box.appendChild(el('p', 'sum-line', 'Your paper is submitted and saved. The summary could not be drawn just now. Tap "Back to home" and then "Last result" to see it again.'));
+  } catch (e) { /* nothing more we can do */ }
 }
 
 function fmtDur(ms) {
@@ -609,6 +695,8 @@ function renderResult() {
   const total = state.qs.length;
   const maxMarks = total * MARKS_PER_Q;
   const scored = r.right * MARKS_PER_Q;
+
+  [...$('#reviewFilters').children].forEach(x => x.classList.toggle('on', x.dataset.f === state.filter));
 
   const box = $('#summaryBox'); box.innerHTML = '';
   const main = el('div', 'sum-main');
@@ -705,9 +793,13 @@ $('#backBtn').onclick = () => {
       $('#timerChip').hidden = true;
       renderHome();
     }
-  } else {
-    renderHome();
+    return;
   }
+  if (!$('#view-result').hidden) {
+    if (!confirm('Leave the result? It is saved, and you can open it again from the home screen.')) return;
+    dismissResult();
+  }
+  renderHome();
 };
 $('#nextBtn').onclick = () => step(1);
 $('#prevBtn').onclick = () => step(-1);
@@ -733,13 +825,18 @@ $('#reviewFilters').onclick = (e) => {
   [...$('#reviewFilters').children].forEach(x => x.classList.toggle('on', x === b));
   renderReview();
 };
-$('#homeBtn').onclick = () => renderHome();
+$('#homeBtn').onclick = () => { dismissResult(); renderHome(); };
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
 }
 
-renderHome();
+async function boot() {
+  const s = savedResult();
+  if (s && !s.dismissed && await openResult(s)) return;
+  await renderHome();
+}
+boot();
 
 </script>
 </body>
